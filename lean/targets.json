@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155411-33DA-GuhaMultilayerDeterminantRootUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M\\geq 1$ be the number of layers and let $p=(p_k)_{k\\geq 0}$ be a finitely supported degree distribution for the underlying configuration-model random graph. All layers use the same site-occupation probability $q$. For $1\\leq i,j\\leq M$, define the entries of the real $M\\times M$ matrix $A(q)$ by\n\n$$\nA_{ij}(q)=\\delta_{ij}\n-C\\left(\\binom{M}{j}-\\binom{M-i}{j}\\right)q^j(1-q)^{M-j}.\n$$\n\nHere $\\delta_{ij}$ is the Kronecker delta and $\\binom{n}{j}=0$ when $j>n$. For every such $M$ and $p$ with positive mean degree and $C>1$, does $\\det A(q)=0$ have exactly one real solution $q\\in[0,1]$?",
+          "title": "Guha et al.’s multilayer percolation determinant root uniqueness conjecture for finitely supported degree distributions",
+          "value": "Proposition 7 identifies the site-occupation threshold $q_c(M)$ as the smallest zero of $\\det A(q)$ in $[0,1]$. The conjecture asks whether this threshold is the only zero in that interval."
+        },
+        "zh": {
+          "statement": "设 $M\\geq 1$ 为层数，$p=(p_k)_{k\\geq 0}$ 为底层配置模型随机图的有限支撑度分布。各层使用相同的格点占据概率 $q$。对 $1\\leq i,j\\leq M$，定义 $M\\times M$ 实矩阵 $A(q)$ 的条目为\n\n$$\nA_{ij}(q)=\\delta_{ij}\n-C\\left(\\binom{M}{j}-\\binom{M-i}{j}\\right)q^j(1-q)^{M-j}.\n$$\n\n这里 $\\delta_{ij}$ 为克罗内克符号，且当 $j>n$ 时 $\\binom{n}{j}=0$。对每个这样的 $M$ 和每个平均度为正且 $C>1$ 的度分布 $p$，方程 $\\det A(q)=0$ 是否恰有一个实数解 $q\\in[0,1]$？",
+          "title": "Guha 等人的多层渗流行列式零点唯一性猜想（有限支撑度分布）",
+          "value": "命题 7 把格点占据阈值 $q_c(M)$ 刻画为 $\\det A(q)$ 在 $[0,1]$ 内的最小零点。猜想询问这一阈值是否为区间内唯一的零点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Saikat Guha",
+          "Donald Towsley",
+          "Philippe Nain",
+          "Çağatay Çapar",
+          "Ananthram Swami",
+          "Prithwish Basu"
+        ],
+        "locator": "§II, p. 5, first paragraph continuing Eq. (5). The conjecture is repeated at the end of Appendix C, p. 15. The definition of A(q) and C is in Eq. (3), p. 4.",
+        "path": "README.md",
+        "prior_credit": "Guha, Towsley, Nain, Çapar, Swami and Basu pose the uniqueness conjecture in §II and Appendix C. Their Proposition 7 identifies the threshold as the smallest zero. TrureTuring refutes uniqueness with three layers and a degree distribution concentrated at 65, which gives C = 64 and at least three distinct roots in (0, 1). This finitely supported example also refutes the broader formulation in the paper.",
+        "revision": "dd3134c27bf240a957e127f0cb2311bcdb20a8c7",
+        "sha256": "5af649997e3ca1a895426f92ef8031e5044d345ac6d0e5dbde28472f3c4e9724"
+      },
+      "state": "preparing",
+      "target_digest": "2dadc58a601974a65b9c50ff18b6ec139d36d7aa5a6de7603d14308d2ab15ed1"
+    }
+  }
 }
