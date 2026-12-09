@@ -24,6 +24,30 @@
           "value": "命题 7 把格点占据阈值 $q_c(M)$ 刻画为 $\\det A(q)$ 在 $[0,1]$ 内的最小零点。猜想询问这一阈值是否为区间内唯一的零点。"
         }
       },
+      "review": {
+        "boundary_cases": "The formal statement includes layer count one, degree zero, the zero binomial convention and both endpoints of the closed unit interval. A strictly positive mean gives a nonzero denominator.",
+        "correspondence": {
+          "conclusion": "The frozen proposition requires a unique real zero in the closed unit interval of the determinant of the specified real matrix. Its Lean form is an existence-and-uniqueness statement.",
+          "correspondence": "The README combines the paper’s matrix cases by a Kronecker delta, and the Lean if branches express the same cases with successor indices in Fin M. Its finite support sums express both displayed degree moments.",
+          "definitions": "Section II page 4 gives the common occupation probability and Eq. (3) matrix entries. The mean degree and its use in the excess ratio correspond to guhaMeanDegree and guhaExcessRatio.",
+          "hypotheses": "The frozen scope uses positive natural layer count and finite-support real probability masses on natural degrees. The mean is positive and the excess ratio is greater than one.",
+          "reviewer": "site-review-MsSUlfFHDqWIVFvyvGITecuLHJoGzNUBC5-eXsliyWw",
+          "scope": "The paper poses the uniqueness conjecture in the configuration model. The frozen proposition explicitly covers finitely supported degree distributions. The fixed refutation uses a law within that scope and provides a counterexample to the paper’s conjecture.",
+          "source_statement": "Section II page 5 following Eq. (5) asks whether the determinant has exactly one zero in the closed unit interval for every positive layer count when the excess ratio exceeds one. Appendix C page 15 repeats the conjecture."
+        },
+        "dependencies": "The target uses the two displayed Mathlib imports, with all problem-specific definitions in the frozen Target.lean. The separate solution candidate imports the pinned TrureTuring module.",
+        "domains": "Natural layer counts start at one. Degrees are natural numbers starting at zero. Degree masses, their moments, the trial occupation probability and the determinant are real.",
+        "evidence": {
+          "audit_sha256": "bfc24f53fb544532bb40d351f0d3ed8aae893701ca492fd456284c898fe15c40",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d1189f09a97206cf1c2f1835e5be8c555a4c0887073714f08c5d2235d1f07ad"
+        },
+        "nonvacuity": "The upstream degree-65 point mass at layer count three is an admissible instance with positive mean and ratio 64. The constraints allow the counterexample’s three distinct interior zeros.",
+        "preparer": "site-publication-dd3134c27bf240a957e127f0cb2311bcdb20a8c7",
+        "reviewer": "site-review-MsSUlfFHDqWIVFvyvGITecuLHJoGzNUBC5-eXsliyWw",
+        "source_sha256": "5af649997e3ca1a895426f92ef8031e5044d345ac6d0e5dbde28472f3c4e9724",
+        "target_digest": "2dadc58a601974a65b9c50ff18b6ec139d36d7aa5a6de7603d14308d2ab15ed1"
+      },
       "source": {
         "authors": [
           "Saikat Guha",
@@ -39,7 +63,7 @@
         "revision": "dd3134c27bf240a957e127f0cb2311bcdb20a8c7",
         "sha256": "5af649997e3ca1a895426f92ef8031e5044d345ac6d0e5dbde28472f3c4e9724"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2dadc58a601974a65b9c50ff18b6ec139d36d7aa5a6de7603d14308d2ab15ed1"
     }
   }

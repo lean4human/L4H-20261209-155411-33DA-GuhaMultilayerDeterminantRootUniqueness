@@ -1,0 +1,98 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M\\geq 1$ be the number of layers and let $p=(p_k)_{k\\geq 0}$ be a finitely supported degree distribution for the underlying configuration-model random graph. All layers use the same site-occupation probability $q$. For $1\\leq i,j\\leq M$, define the entries of the real $M\\times M$ matrix $A(q)$ by\n\n$$\nA_{ij}(q)=\\delta_{ij}\n-C\\left(\\binom{M}{j}-\\binom{M-i}{j}\\right)q^j(1-q)^{M-j}.\n$$\n\nHere $\\delta_{ij}$ is the Kronecker delta and $\\binom{n}{j}=0$ when $j>n$.",
+      "id": "layer-and-matrix",
+      "lean_fragment": "noncomputable def guhaMultilayerMatrix (M : ℕ) (C q : ℝ) : Matrix (Fin M) (Fin M) ℝ :=\n  fun i j =>\n    if i = j then\n      1 - C * ((M.choose (j.val + 1) : ℝ) -\n        ((M - (j.val + 1)).choose (j.val + 1) : ℝ)) *\n        q ^ (j.val + 1) * (1 - q) ^ (M - (j.val + 1))\n    else\n      -C * ((M.choose (j.val + 1) : ℝ) -\n        ((M - (i.val + 1)).choose (j.val + 1) : ℝ)) *\n        q ^ (j.val + 1) * (1 - q) ^ (M - (j.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree support is finite, $p_k\\geq 0$ for every $k\\geq 0$, and $\\sum_{k\\geq 0}p_k=1$.",
+      "id": "degree-law",
+      "lean_fragment": "def guhaIsDegreeDistribution (p : ℕ →₀ ℝ) : Prop :=\n  (∀ k, 0 ≤ p k) ∧ p.sum (fun _ pk => pk) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nz=\\sum_{k\\geq 0} k p_k,\\qquad\nC=\\frac{\\sum_{k\\geq 0}(k-1)k p_k}{z}.\n$$\n\nAssume $z>0$ and $C>1$.",
+      "id": "degree-moments",
+      "lean_fragment": "noncomputable def guhaMeanDegree (p : ℕ →₀ ℝ) : ℝ :=\n  p.sum (fun k pk => (k : ℝ) * pk)\n\n/-- The ratio C in Eq. (3). -/\nnoncomputable def guhaExcessRatio (p : ℕ →₀ ℝ) : ℝ :=\n  p.sum (fun k pk => ((k : ℝ) - 1) * (k : ℝ) * pk) / guhaMeanDegree p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $M$ and $p$ with positive mean degree and $C>1$, does $\\det A(q)=0$ have exactly one real solution $q\\in[0,1]$?",
+      "id": "unique-real-root",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ M : ℕ, 1 ≤ M → ∀ p : ℕ →₀ ℝ, guhaIsDegreeDistribution p →\n    0 < guhaMeanDegree p → 1 < guhaExcessRatio p →\n      ∃! q : ℝ, q ∈ Set.Icc 0 1 ∧ (guhaMultilayerMatrix M (guhaExcessRatio p) q).det = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd3134c27bf240a957e127f0cb2311bcdb20a8c7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement records the conjecture for finitely supported degree distributions and checks the Eq. (3) matrix and degree moments. A solution candidate separately cites the fixed Lean refutation with three layers and the degree-65 point mass.",
+      "credit": "Guha, Towsley, Nain, Çapar, Swami and Basu pose the determinant uniqueness conjecture in Section II and Appendix C. Their Proposition 7 identifies the site-occupation threshold as the smallest root. TrureTuring supplies the later Lean refutation.",
+      "motivation": "Proposition 7 identifies the site-occupation threshold $q_c(M)$ as the smallest zero of $\\det A(q)$ in $[0,1]$. The conjecture asks whether this threshold is the only zero in that interval.",
+      "statement": "Let $M\\geq 1$ be the number of layers and let $p=(p_k)_{k\\geq 0}$ be a finitely supported degree distribution for the underlying configuration-model random graph. All layers use the same site-occupation probability $q$. For $1\\leq i,j\\leq M$, define the entries of the real $M\\times M$ matrix $A(q)$ by\n\n$$\nA_{ij}(q)=\\delta_{ij}\n-C\\left(\\binom{M}{j}-\\binom{M-i}{j}\\right)q^j(1-q)^{M-j}.\n$$\n\nHere $\\delta_{ij}$ is the Kronecker delta and $\\binom{n}{j}=0$ when $j>n$. For every such $M$ and $p$ with positive mean degree and $C>1$, does $\\det A(q)=0$ have exactly one real solution $q\\in[0,1]$?",
+      "title": "Guha et al.’s multilayer percolation determinant root uniqueness conjecture for finitely supported degree distributions"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化有限支撑度分布情形，保留式 (3) 的矩阵条目和度分布矩。候选解答引用固定的 Lean 否证，其中底层度分布集中于 65，层数为三。",
+      "credit": "Guha、Towsley、Nain、Çapar、Swami 与 Basu 在第 II 节和附录 C 提出行列式零点唯一性猜想。论文命题 7 证明阈值等于最小零点。TrureTuring 给出后续 Lean 否证。",
+      "motivation": "命题 7 把格点占据阈值 $q_c(M)$ 刻画为 $\\det A(q)$ 在 $[0,1]$ 内的最小零点。猜想询问这一阈值是否为区间内唯一的零点。",
+      "statement": "设 $M\\geq 1$ 为层数，$p=(p_k)_{k\\geq 0}$ 为底层配置模型随机图的有限支撑度分布。各层使用相同的格点占据概率 $q$。对 $1\\leq i,j\\leq M$，定义 $M\\times M$ 实矩阵 $A(q)$ 的条目为\n\n$$\nA_{ij}(q)=\\delta_{ij}\n-C\\left(\\binom{M}{j}-\\binom{M-i}{j}\\right)q^j(1-q)^{M-j}.\n$$\n\n这里 $\\delta_{ij}$ 为克罗内克符号，且当 $j>n$ 时 $\\binom{n}{j}=0$。对每个这样的 $M$ 和每个平均度为正且 $C>1$ 的度分布 $p$，方程 $\\det A(q)=0$ 是否恰有一个实数解 $q\\in[0,1]$？",
+      "title": "Guha 等人的多层渗流行列式零点唯一性猜想（有限支撑度分布）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155411-33DA-GuhaMultilayerDeterminantRootUniqueness",
+  "review_scope": {
+    "boundary_cases": "The formal statement includes layer count one, degree zero, the zero binomial convention and both endpoints of the closed unit interval. A strictly positive mean gives a nonzero denominator.",
+    "correspondence": {
+      "conclusion": "The frozen proposition requires a unique real zero in the closed unit interval of the determinant of the specified real matrix. Its Lean form is an existence-and-uniqueness statement.",
+      "correspondence": "The README combines the paper’s matrix cases by a Kronecker delta, and the Lean if branches express the same cases with successor indices in Fin M. Its finite support sums express both displayed degree moments.",
+      "definitions": "Section II page 4 gives the common occupation probability and Eq. (3) matrix entries. The mean degree and its use in the excess ratio correspond to guhaMeanDegree and guhaExcessRatio.",
+      "hypotheses": "The frozen scope uses positive natural layer count and finite-support real probability masses on natural degrees. The mean is positive and the excess ratio is greater than one.",
+      "reviewer": "site-review-MsSUlfFHDqWIVFvyvGITecuLHJoGzNUBC5-eXsliyWw",
+      "scope": "The paper poses the uniqueness conjecture in the configuration model. The frozen proposition explicitly covers finitely supported degree distributions. The fixed refutation uses a law within that scope and provides a counterexample to the paper’s conjecture.",
+      "source_statement": "Section II page 5 following Eq. (5) asks whether the determinant has exactly one zero in the closed unit interval for every positive layer count when the excess ratio exceeds one. Appendix C page 15 repeats the conjecture."
+    },
+    "dependencies": "The target uses the two displayed Mathlib imports, with all problem-specific definitions in the frozen Target.lean. The separate solution candidate imports the pinned TrureTuring module.",
+    "domains": "Natural layer counts start at one. Degrees are natural numbers starting at zero. Degree masses, their moments, the trial occupation probability and the determinant are real.",
+    "nonvacuity": "The upstream degree-65 point mass at layer count three is an admissible instance with positive mean and ratio 64. The constraints allow the counterexample’s three distinct interior zeros.",
+    "preparer": "site-publication-dd3134c27bf240a957e127f0cb2311bcdb20a8c7",
+    "reviewer": "site-review-MsSUlfFHDqWIVFvyvGITecuLHJoGzNUBC5-eXsliyWw",
+    "source_sha256": "5af649997e3ca1a895426f92ef8031e5044d345ac6d0e5dbde28472f3c4e9724",
+    "target_digest": "2dadc58a601974a65b9c50ff18b6ec139d36d7aa5a6de7603d14308d2ab15ed1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Saikat Guha",
+      "Donald Towsley",
+      "Philippe Nain",
+      "Çağatay Çapar",
+      "Ananthram Swami",
+      "Prithwish Basu"
+    ],
+    "locator": "§II, p. 5, first paragraph continuing Eq. (5). The conjecture is repeated at the end of Appendix C, p. 15. The definition of A(q) and C is in Eq. (3), p. 4.",
+    "path": "README.md",
+    "prior_credit": "Guha, Towsley, Nain, Çapar, Swami and Basu pose the uniqueness conjecture in §II and Appendix C. Their Proposition 7 identifies the threshold as the smallest zero. TrureTuring refutes uniqueness with three layers and a degree distribution concentrated at 65, which gives C = 64 and at least three distinct roots in (0, 1). This finitely supported example also refutes the broader formulation in the paper.",
+    "revision": "dd3134c27bf240a957e127f0cb2311bcdb20a8c7",
+    "sha256": "5af649997e3ca1a895426f92ef8031e5044d345ac6d0e5dbde28472f3c4e9724"
+  },
+  "source_digest": "5af649997e3ca1a895426f92ef8031e5044d345ac6d0e5dbde28472f3c4e9724",
+  "sources": {
+    "README.md": {
+      "sha256": "5af649997e3ca1a895426f92ef8031e5044d345ac6d0e5dbde28472f3c4e9724"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Topology.Algebra.Ring.Real\nimport Mathlib.Topology.Instances.Matrix\n\n/-- The matrix from Eq. (3), with the paper's indices represented by successors in Fin M. -/\nnoncomputable def guhaMultilayerMatrix (M : ℕ) (C q : ℝ) : Matrix (Fin M) (Fin M) ℝ :=\n  fun i j =>\n    if i = j then\n      1 - C * ((M.choose (j.val + 1) : ℝ) -\n        ((M - (j.val + 1)).choose (j.val + 1) : ℝ)) *\n        q ^ (j.val + 1) * (1 - q) ^ (M - (j.val + 1))\n    else\n      -C * ((M.choose (j.val + 1) : ℝ) -\n        ((M - (i.val + 1)).choose (j.val + 1) : ℝ)) *\n        q ^ (j.val + 1) * (1 - q) ^ (M - (j.val + 1))\n\n/-- Nonnegative masses of total mass one on the nonnegative integer degrees. -/\ndef guhaIsDegreeDistribution (p : ℕ →₀ ℝ) : Prop :=\n  (∀ k, 0 ≤ p k) ∧ p.sum (fun _ pk => pk) = 1\n\n/-- The mean degree of the finitely supported distribution. -/\nnoncomputable def guhaMeanDegree (p : ℕ →₀ ℝ) : ℝ :=\n  p.sum (fun k pk => (k : ℝ) * pk)\n\n/-- The ratio C in Eq. (3). -/\nnoncomputable def guhaExcessRatio (p : ℕ →₀ ℝ) : ℝ :=\n  p.sum (fun k pk => ((k : ℝ) - 1) * (k : ℝ) * pk) / guhaMeanDegree p\n\n/-- The determinant root uniqueness conjecture for finitely supported degree laws. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M : ℕ, 1 ≤ M → ∀ p : ℕ →₀ ℝ, guhaIsDegreeDistribution p →\n    0 < guhaMeanDegree p → 1 < guhaExcessRatio p →\n      ∃! q : ℝ, q ∈ Set.Icc 0 1 ∧ (guhaMultilayerMatrix M (guhaExcessRatio p) q).det = 0\n",
+    "state": "preparing",
+    "target_digest": "2dadc58a601974a65b9c50ff18b6ec139d36d7aa5a6de7603d14308d2ab15ed1"
+  },
+  "target_id": "proposition"
+}

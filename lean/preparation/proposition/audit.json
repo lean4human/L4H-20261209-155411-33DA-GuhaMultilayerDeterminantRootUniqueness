@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At M equal to one, Fin M has one index. At the last column the exponent M minus j is zero. If j exceeds M minus i, Nat.choose supplies the zero binomial coefficient.",
+      "clause": "layer-and-matrix",
+      "conclusion": "The matrix used by the final determinant is the real matrix in Eq. (3), with C supplied by the degree law and the entry signs determined by the diagonal case.",
+      "definitions": "The paper writes diagonal and off-diagonal cases. When the indices agree, M minus the column index equals M minus the row index. The Kronecker delta in the README combines those cases. The Lean entries have these same binomial factors and exponents.",
+      "dependencies": "Matrix over the real numbers, Fin, Nat.choose and natural powers give the mathematical objects in the formula. The frozen target imports two Mathlib modules.",
+      "hypotheses": "The paper fixes q_k equal to q for every degree and uses the same probability for each layer. The target matrix receives one real q shared by every entry and later restricts the root to the unit interval.",
+      "nonvacuity": "For M equal to three the three indices exercise both matrix branches. The fixed counterexample uses this dimension with C equal to 64 and evaluates the determinant within the stated domain.",
+      "quantifiers": "For each positive natural layer count, the real matrix has entries for each pair of source indices from one through M. The target constructs both indices from Fin M.",
+      "scope_and_credit": "Guha, Towsley, Nain, Çapar, Swami and Basu give the matrix in Section II, page 4, Eq. (3). The finite-support restriction concerns the degree law used to obtain C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is in the domain. A zero weight may occur at any index, and total mass one rules out the identically zero function.",
+      "clause": "degree-law",
+      "conclusion": "The target quantifies over arbitrary admissible degree laws, and the root assertion is required whenever that law also has positive mean and excess ratio greater than one.",
+      "definitions": "A Finsupp input encodes finite support. Summing the weight at every support point computes the total mass, since every degree outside the support has zero weight.",
+      "dependencies": "Finsupp represents each law and supplies the support sum. Natural degrees include zero and real weights express the probability masses.",
+      "hypotheses": "The conjunction in guhaIsDegreeDistribution requires nonnegativity of all weights and total mass one, exactly as stated in the frozen assumptions.",
+      "nonvacuity": "The law placing mass one at degree 65 and zero elsewhere has finite support, nonnegative weights and total mass one. It also meets the later moment conditions.",
+      "quantifiers": "The degree law ranges over finitely supported functions from natural degrees to real weights. Its nonnegativity condition applies to each natural degree.",
+      "scope_and_credit": "Section II of the paper uses a configuration model with a node-degree distribution. The title and frozen hypotheses explicitly declare the finite-support specialization recorded by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the factor k makes both moment contributions zero. At degree one the excess numerator contributes zero. Positive mean excludes a law supported only at zero.",
+      "clause": "degree-moments",
+      "conclusion": "The excess ratio computed from the same probability law is passed as C to guhaMultilayerMatrix in the determinant whose zeros are counted.",
+      "definitions": "The mean is the sum of k times its probability mass. The excess ratio is the sum of (k minus one) times k times its probability mass, divided by the mean. Lean performs the degree arithmetic over the reals.",
+      "dependencies": "Real arithmetic and Finsupp.sum implement exactly the finite moment formulas. Positivity makes the real denominator nonzero in the proposition.",
+      "hypotheses": "The proposition requires strictly positive mean to define the source ratio and imposes the strict inequality C greater than one. Both conditions appear as antecedents of the target conclusion.",
+      "nonvacuity": "The fixed degree-65 point mass has mean 65 and excess ratio 64. The fixed result uses these equalities to meet both strict inequalities.",
+      "quantifiers": "For each degree law used in the proposition, both sums range over its support. Zero mass outside that support gives the same values as the displayed sums over nonnegative degrees.",
+      "scope_and_credit": "The mean definition and the formula for C appear on page 4 of the Guha et al. paper around Eq. (3). Finite support ensures both moments are finite for this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Set.Icc 0 1 includes both endpoints as in Section II and Appendix C. The endpoint values recorded in Appendix C are 1 and 1 minus C, so the eligible roots lie inside those endpoints under C greater than one.",
+      "clause": "unique-real-root",
+      "conclusion": "The positive conjecture asks for existence and uniqueness of a root. Lean states it with ∃! and leaves the refutation to the separately submitted wishpool_disproof.",
+      "definitions": "Lean uses the determinant of guhaMultilayerMatrix with the computed excess ratio. The predicate under the unique existential combines interval membership and determinant zero.",
+      "dependencies": "The conclusion uses the real determinant, the closed interval and Lean unique existence together with the frozen definitions of the degree law, its mean, its ratio and the matrix.",
+      "hypotheses": "The antecedents require positive layer count, nonnegative normalized degree masses, positive mean and excess ratio strictly greater than one. The paper supplies the common occupation probability setting.",
+      "nonvacuity": "The fixed degree-65 example gives permitted parameters at M equal to three. Proposition 7 establishes root existence in the interval, and the fixed Lean declaration exhibits distinct roots for that admissible instance.",
+      "quantifiers": "For all natural M with M at least one and all finitely supported degree distributions meeting the hypotheses, the conclusion asks for exactly one real q in the stated interval.",
+      "scope_and_credit": "Section II page 5 and the end of Appendix C page 15 pose the same conjecture. Proposition 7 identifies the smallest root as the threshold. TrureTuring supplies the separate refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d1189f09a97206cf1c2f1835e5be8c555a4c0887073714f08c5d2235d1f07ad",
+  "repository": "lean4human/L4H-20261209-155411-33DA-GuhaMultilayerDeterminantRootUniqueness",
+  "reviewer_operation": "site-review-MsSUlfFHDqWIVFvyvGITecuLHJoGzNUBC5-eXsliyWw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean account for the complete uniqueness assertion on the stated finite-support scope. Section II page 4 supplies the common occupation probability, configuration model and matrix and moment definitions. Section II page 5 and Appendix C page 15 supply the positive layer quantifier, strict excess-ratio hypothesis, closed interval and unique-zero conclusion. Proposition 7 supplies the smallest-root threshold characterization used in the background. The exact source and Lean excerpts connect these obligations without strengthening the uniqueness statement or changing its direction.",
+  "source_digest": "5af649997e3ca1a895426f92ef8031e5044d345ac6d0e5dbde28472f3c4e9724",
+  "target_id": "proposition"
+}
